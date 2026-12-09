@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>QOWIY — Aplikasi Kebugaran Muslim</title>
+  <meta name="description" content="Program kebugaran & gaya hidup sehat untuk Muslim dan Muslimah sesuai Al-Qur'an dan Sunnah, dengan artikel kesehatan bersumber ilmiah." />
+  <meta name="theme-color" content="#006046" />
+  <meta property="og:image" content="assets/img/logo-full.webp" />
+  <link rel="icon" type="image/png" href="assets/img/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Instrument+Sans:wght@400;500;600;700&family=Wix+Madefor+Display:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/himmah.css" />
+  <script>
+    /* Tema warna: pilihan tersimpan > ikhwan/akhwat dari tes > hijau (default) */
+    (function () {
+      try {
+        var t = localStorage.getItem("qowiy_theme");
+        if (!t) { var q = JSON.parse(localStorage.getItem("qowiy_quiz") || "{}"); t = q.gender === "akhwat" ? "pink" : "forest"; }
+        document.documentElement.setAttribute("data-theme", t === "pink" ? "pink" : "forest");
+      } catch (e) { document.documentElement.setAttribute("data-theme", "forest"); }
+    })();
+  </script>
+</head>
+<body>
+  <div class="splash" id="splash" role="button" tabindex="0" aria-label="Layar pembuka QOWIY, ketuk untuk masuk">
+    <span></span>
+    <div class="splash-brand">
+      <img src="assets/img/logo-mark.png" alt="" width="96" height="96">
+      <h1>QOWIY</h1>
+      <p class="tag">“Kuat untuk Ibadah”</p>
+      <p class="sub">Aplikasi Kebugaran Muslim</p>
+    </div>
+    <div class="splash-foot"><div class="splash-dots" aria-hidden="true"><i></i><i></i><i></i></div><small>Ketuk layar untuk melanjutkan</small></div>
+  </div>
+  <div id="demoBanner" class="demo-banner hidden">Mode demo — data tersimpan di browser ini saja. Hubungkan Supabase di <code>assets/js/config.js</code> agar online.</div>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="#/"><img class="brand-logo" src="assets/img/logo-mark.png" alt="" width="40" height="40"><span><span class="brand-name" id="brandName">QOWIY</span><span class="brand-sub">Kebugaran Muslim</span></span></a>
+      <button class="burger" id="burger" aria-label="Menu">☰</button>
+      <nav class="nav" id="nav"></nav>
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="Ganti warna tema (hijau / pink)" title="Ganti warna tema"><i></i></button>
+    </div>
+  </header>
+
+  <main id="app"><div class="loading">Memuat…</div></main>
+
+  <footer class="footer">
+    <div class="wrap footer-c">
+      <img src="assets/img/logo-mark.png" alt="" width="64" height="64" class="foot-logo">
+      <div class="brand-name" id="footBrand">QOWIY</div>
+      <div class="foot-tag" id="footTag">Aplikasi Kebugaran Muslim</div>
+      <p class="foot-dua">“Ya Allah, berkahilah umatku pada waktu paginya.” <span>HR. Abu Dawud no. 2606</span></p>
+      <a class="foot-wa" id="footWa" href="#" target="_blank" rel="noopener">Ada pertanyaan? Hubungi admin via WhatsApp</a>
+      <p class="foot-note">Konten edukasi, bukan pengganti nasihat dokter. Konsultasikan dengan tenaga kesehatan bila memiliki kondisi medis, sedang hamil/menyusui, atau sebelum memulai program berat.</p>
+      <p class="foot-copy">© <span id="year"></span> <span id="footBrand2">QOWIY</span> · Semua hak dilindungi.</p>
+    </div>
+  </footer>
+  <div class="toast" id="toast"></div>
+  <nav class="tabbar" id="tabbar" aria-label="Menu utama"></nav>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/seed.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/health.js"></script>
+  <script src="assets/js/nutrition.js"></script>
+  <script src="assets/js/devices.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/chat.js"></script>
+</body>
+</html>
