@@ -653,14 +653,6 @@
         ${!state.active ? `<div class="continue"><div style="flex:1"><span class="label muted">${pending ? "Menunggu verifikasi" : "Akses terkunci"}</span><h3 style="margin:4px 0">${pending ? "Pembayaran " + esc(pending.plan_name) + " sedang dicek admin" : "Pilih paket untuk membuka semua kelas"}</h3></div><a class="btn" href="${pending ? "#/bayar/" + esc(pending.plan) : "#/langganan"}">${pending ? "Lihat instruksi" : "Lihat paket"} →</a></div>` : ""}
       </div>
 
-      <nav class="shortcuts" aria-label="Pintasan">
-        <a href="#/tracker"><span class="sc"><i>${icon("check", 20)}</i></span>Tracker</a>
-        <a href="#/rutinitas"><span class="sc"><i>${icon("play", 20)}</i></span>Latihan</a>
-        <a href="#/rencana-makan"><span class="sc"><i>${icon("bowl", 20)}</i></span>Menu</a>
-        <a href="#/kalkulator/kalori"><span class="sc"><i>${icon("calc", 20)}</i></span>Hitung</a>
-        <a href="#/artikel"><span class="sc"><i>${icon("book", 20)}</i></span>Artikel</a>
-      </nav>
-
       <div class="section"><div class="section-head"><h2>Rutinitas hari ini</h2><span class="label muted-d">${DAYS[wd]} · mengikuti waktu sholat</span><span class="spacer"></span><a class="btn sm light" href="#/rutinitas">Semua rutinitas →</a></div>
         ${todayRoutines.length ? `<div class="grid g4">${todayRoutines.slice(0, 4).map((v) => videoCard(v, !state.active && !v.is_free)).join("")}</div>` : `<p class="muted-d">Belum ada video rutinitas untuk hari ini.</p>`}
       </div>
